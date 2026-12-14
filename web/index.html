@@ -4,63 +4,88 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Space Enhancer · free one-knob vocal enhancer, in your browser</title>
+  <title>Space Enhancer · free one-knob vocal enhancer, in your browser · SixStarAudio</title>
   <meta name="description" content="One knob that makes a vocal thick, upfront and bright. Try the open-source Space Enhancer by SixStarAudio live in your browser, then get the free VST3.">
   <link rel="canonical" href="https://6ix-star.github.io/space-enhancer/">
+  <meta property="og:title" content="Space Enhancer: one knob, fat, upfront, bright">
+  <meta property="og:description" content="The free vocal enhancer from SixStarAudio, running in your browser. Open source.">
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="sh">
+    <a class="logo" href="https://sixstaraudio.com/"><img src="logo.png" alt=""><span>SIXSTAR<b>AUDIO</b></span></a>
+    <nav class="nav">
+      <a href="https://sixstaraudio.com/pulstar">PULSTAR</a>
+      <a href="https://sixstaraudio.com/plugins">Plugins</a>
+      <a href="https://sixstaraudio.com/tools">Tools</a>
+    </nav>
+    <a class="btn" href="https://github.com/6ix-star/space-enhancer">GitHub</a>
+  </header>
+
   <main>
-    <header>
-      <a class="brand" href="https://sixstaraudio.com/">SixStarAudio</a>
-      <a class="gh" href="https://github.com/6ix-star/space-enhancer">GitHub</a>
-    </header>
+    <section class="hero">
+      <p class="sig">Open source · free VST3</p>
+      <h1 class="disp">Space Enhancer<span class="dim">One knob.</span></h1>
+      <p class="lead">Fat, upfront, bright. The same C++ that runs in the plugin, compiled to WebAssembly and playing on
+        your browser's audio thread. Drop a vocal, turn the knob, flip the bypass.</p>
+    </section>
 
-    <h1>Space Enhancer<br><span>one knob: fat, upfront, bright</span></h1>
-    <p class="lead">The same C++ that runs in the VST3, compiled to WebAssembly and playing on your browser's audio
-      thread. Drop a vocal, turn the knob, flip the bypass.</p>
-
-    <section class="rack">
-      <label id="drop" class="drop">
-        <input id="file" type="file" accept="audio/*">
-        <strong id="dropText">Drop a vocal or a loop</strong>
-        <span>or click to choose a file · it stays on your computer</span>
-      </label>
-
-      <div class="controls">
-        <div class="knob">
-          <input id="intensity" type="range" min="0" max="1" step="0.01" value="0.2">
-          <b id="intensityValue">20%</b>
-          <small>INTENSITY</small>
-        </div>
-        <div class="side">
-          <div class="row">
-            <small>TYPE</small>
-            <div class="types"><button data-type="0" class="on">A</button><button data-type="1">B</button><button data-type="2">C</button></div>
-          </div>
-          <div class="row"><small>MIX</small><input id="mix" type="range" min="0" max="1" step="0.01" value="1"></div>
-          <div class="row"><small>OUTPUT</small><input id="output" type="range" min="-12" max="12" step="0.1" value="0"></div>
-          <div class="row buttons">
-            <button id="play" disabled>Play</button>
-            <button id="bypass" disabled>Bypass</button>
-          </div>
-          <div class="meter"><i id="meter"></i></div>
+    <section class="win" id="win">
+      <div class="win-hd">
+        <span class="win-title">SPACE ENHANCER</span>
+        <span class="win-type" id="typeTag">TYPE A</span>
+        <button class="pwr on" id="power" title="Bypass" disabled>
+          <svg viewBox="0 0 24 24"><path d="M12 3v8M6.3 6.3a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="win-bar">
+        <label class="file" id="drop">
+          <input id="file" type="file" accept="audio/*">
+          <span id="fileName">Drop a vocal or a loop here</span>
+          <em>it stays on your computer</em>
+        </label>
+        <button class="play" id="play" disabled>
+          <svg viewBox="0 0 24 24"><path id="playIcon" d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <div class="win-body">
+        <aside class="side">
+          <p class="cap">CHARACTER</p>
+          <button class="type on" data-type="0"><i></i><b>Type A</b><small>Fat, present, bright</small></button>
+          <button class="type" data-type="1"><i></i><b>Type B</b><small>Smooth, warm, thick</small></button>
+          <button class="type" data-type="2"><i></i><b>Type C</b><small>Hard, upfront, gritty</small></button>
+          <div class="fill"></div>
+          <label class="ctl">Mix <input id="mix" type="range" min="0" max="1" step="0.01" value="1"><output id="mixV">100%</output></label>
+          <label class="ctl">Output <input id="output" type="range" min="-12" max="12" step="0.1" value="0"><output id="outV">0.0 dB</output></label>
+        </aside>
+        <div class="stage">
+          <p class="mood" id="mood">FAT · PRESENT · BRIGHT</p>
+          <canvas id="dial" width="716" height="308"></canvas>
+          <div class="value"><b id="value">20</b><span>INTENSITY</span></div>
         </div>
       </div>
     </section>
 
-    <section class="more">
-      <h2>Use it in your DAW</h2>
-      <p>Space Enhancer is one of the <a href="https://sixstaraudio.com/free-vst-plugins">free VST3 plugins from SixStarAudio</a>,
-        alongside the <a href="https://sixstaraudio.com/pulstar">PULSTAR</a> DAW it was built for.
-        This open-source build sounds identical (null-tested), and the source is on <a href="https://github.com/6ix-star/space-enhancer">GitHub</a>.</p>
+    <section class="card band">
+      <div>
+        <h2>Use it in your DAW</h2>
+        <p>Space Enhancer is one of SixStarAudio's free VST3 plugins, signed and with an installer. This open-source build
+          is null-tested against it: the same sound, bit for bit.</p>
+      </div>
+      <div class="acts">
+        <a class="btn pri lg" href="https://sixstaraudio.com/free-vst-plugins">Get the free VST3</a>
+        <a class="btn lg" href="https://github.com/6ix-star/space-enhancer">Source on GitHub</a>
+      </div>
     </section>
-
-    <footer>
-      <span>MIT licensed · © 2026 Timur Maisuradze, <a href="https://sixstaraudio.com/">SIA SixStarAudio</a></span>
-      <a href="https://sixstaraudio.com/tools">Free online audio tools</a>
-    </footer>
   </main>
+
+  <footer class="sf">
+    <span class="mark">SIXSTAR<b>AUDIO</b></span>
+    <span>© 2026 Timur Maisuradze, SIA SixStarAudio · MIT licensed ·
+      <a href="https://sixstaraudio.com/pulstar">PULSTAR DAW</a> · <a href="https://sixstaraudio.com/tools">Free audio tools</a></span>
+  </footer>
   <script src="app.js"></script>
 </body>
 </html>

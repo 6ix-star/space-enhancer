@@ -30,6 +30,11 @@ juce_add_plugin(SpaceEnhancer
     AU_MAIN_TYPE kAudioUnitType_Effect
     COPY_PLUGIN_AFTER_BUILD FALSE)
 
+juce_add_binary_data(SpaceEnhancerFonts SOURCES
+    plugin/fonts/Orbitron-Black.ttf
+    plugin/fonts/Geist-Regular.ttf
+    plugin/fonts/Geist-SemiBold.ttf)
+
 target_sources(SpaceEnhancer PRIVATE
     dsp/space_enhancer.cpp
     plugin/Processor.cpp
@@ -41,5 +46,5 @@ target_compile_definitions(SpaceEnhancer PUBLIC
     JUCE_VST3_CAN_REPLACE_VST2=0
     JUCE_DISPLAY_SPLASH_SCREEN=0)
 target_link_libraries(SpaceEnhancer
-    PRIVATE juce::juce_audio_utils
+    PRIVATE SpaceEnhancerFonts juce::juce_audio_utils
     PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_lto_flags juce::juce_recommended_warning_flags)

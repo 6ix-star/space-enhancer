@@ -8,7 +8,11 @@
 
 **[Try it in your browser →](https://6ix-star.github.io/space-enhancer/)** · **[Get the signed installer →](https://sixstaraudio.com/free-vst-plugins)**
 
-<img src="docs/ui.png" width="360" alt="Space Enhancer">
+<img src="docs/ui.png" width="720" alt="Space Enhancer: the plugin window">
+
+And the same chain in the browser, at [6ix-star.github.io/space-enhancer](https://6ix-star.github.io/space-enhancer/):
+
+<a href="https://6ix-star.github.io/space-enhancer/"><img src="docs/web.png" width="720" alt="Space Enhancer running in a web page"></a>
 
 This is the source of the Space Enhancer that ships with the [PULSTAR](https://sixstaraudio.com/pulstar) DAW and in
 the SixStarAudio plugin pack. It is null-tested against that build: the same audio and settings through both give a
@@ -73,7 +77,8 @@ standalone, and the AudioWorklet instantiates it itself.
 ## License
 
 MIT © 2026 Timur Maisuradze, SIA SixStarAudio. See [LICENSE](LICENSE). The plugin wrapper is built with JUCE under
-JUCE's own licence (AGPLv3 or commercial). VST is a trademark of Steinberg Media Technologies GmbH.
+JUCE's own licence (AGPLv3 or commercial). The fonts are Orbitron and Geist under the SIL Open Font License
+(`plugin/fonts`, `web/fonts`). VST is a trademark of Steinberg Media Technologies GmbH.
 
 More from SixStarAudio: the [PULSTAR](https://sixstaraudio.com/pulstar) DAW, [free VST3 plugins](https://sixstaraudio.com/free-vst-plugins)
 and [free online audio tools](https://sixstaraudio.com/tools).
